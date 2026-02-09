@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your shopping cart - Mia More Cakes">
+    <title>Shopping Cart - Mia More Cakes</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .cart-header {
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-secondary) 100%);
+            padding: var(--space-2xl) 0;
+            text-align: center;
+        }
+
+        .cart-section {
+            padding: var(--space-3xl) 0;
+            min-height: 60vh;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+
+        .cart-items {
+            background-color: var(--color-bg-secondary);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+        }
+
+        .cart-items h2 {
+            margin-bottom: var(--space-lg);
+        }
+
+        @media (max-width: 968px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                🎂 Mia More
+            </a>
+            <div class="navbar-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="cart.html" class="nav-link active cart-icon">
+                    🛒
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="cart-header">
+        <div class="container">
+            <h1 class="animate-fade-in-up">Shopping Cart</h1>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <div class="cart-items">
+                    <h2>Your Items</h2>
+                    <div id="cart-items-container">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal</span>
+                        <span class="summary-value" id="subtotal">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Delivery Fee</span>
+                        <span class="summary-value" id="delivery-fee">₹50</span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span class="summary-label">Total</span>
+                        <span class="summary-value" id="total">₹0</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-lg);"
+                        onclick="proceedToCheckout()">
+                        Proceed to Checkout
+                    </button>
+
+                    <a href="products.html" class="btn btn-secondary"
+                        style="width: 100%; margin-top: var(--space-md); display: block; text-align: center;">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Empty Cart State -->
+            <div id="empty-cart" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">🛒</div>
+                <h3>Your cart is empty</h3>
+                <p>Add some delicious treats to get started!</p>
+                <a href="products.html" class="btn btn-primary btn-lg">Browse Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mia More Cakes</h4>
+                    <p>Premium bakery crafting delicious memories since 2020. Fresh, handmade, and made with love.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="products.html#birthday-cakes">Birthday Cakes</a>
+                    <a href="products.html#regular-cakes">Regular Cakes</a>
+                    <a href="products.html#pastries">Pastries</a>
+                    <a href="products.html#cookies">Cookies & Biscuits</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 hello@miamore.com</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>📍 Mumbai, India</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mia More Cakes. Educational project for portfolio purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/animations.js"></script>
+
+    <script>
+        const DELIVERY_FEE = 50;
+
+        // Render cart items
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyState = document.getElementById('empty-cart');
+            const cartLayout = document.querySelector('.cart-layout');
+
+            if (Cart.items.length === 0) {
+                cartLayout.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            cartLayout.style.display = 'grid';
+            emptyState.style.display = 'none';
+            container.innerHTML = '';
+
+            Cart.items.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item animate-fade-in-up';
+
+                cartItem.innerHTML = `
+          <div class="cart-item-image">
+            <span style="font-size: var(--font-size-xs);">Image</span>
+          </div>
+          <div class="cart-item-info">
+            <h3 class="cart-item-name">${item.name}</h3>
+            <p class="cart-item-price">${formatCurrency(item.price)} × ${item.quantity} = ${formatCurrency(item.price * item.quantity)}</p>
+            <div class="cart-item-controls">
+              <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('${item.id}', ${item.quantity - 1})">−</button>
+                <span class="quantity-value">${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+              </div>
+              <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+            </div>
+          </div>
+        `;
+
+                container.appendChild(cartItem);
+            });
+
+            updateSummary();
+        }
+
+        // Update order summary
+        function updateSummary() {
+            const subtotal = Cart.getTotal();
+            const total = subtotal + DELIVERY_FEE;
+
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('total').textContent = formatCurrency(total);
+        }
+
+        // Update item quantity
+        function updateQuantity(productId, newQuantity) {
+            Cart.updateQuantity(productId, newQuantity);
+            renderCart();
+        }
+
+        // Remove item from cart
+        function removeItem(productId) {
+            if (confirm('Remove this item from cart?')) {
+                Cart.remove(productId);
+                renderCart();
+            }
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (Cart.items.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        // Load cart on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+    </script>
+</body>
+
+</html>

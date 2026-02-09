@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - Mia More Cakes">
+    <title>Checkout - Mia More Cakes</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .checkout-header {
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-secondary) 100%);
+            padding: var(--space-2xl) 0;
+            text-align: center;
+        }
+
+        .checkout-section {
+            padding: var(--space-3xl) 0;
+            min-height: 70vh;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+
+        .checkout-form {
+            background-color: var(--color-bg-secondary);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+        }
+
+        .checkout-form h2 {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+        }
+
+        @media (max-width: 968px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                🎂 Mia More
+            </a>
+            <div class="navbar-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    🛒
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="checkout-header">
+        <div class="container">
+            <h1 class="animate-fade-in-up">Checkout</h1>
+            <p class="animate-fade-in-up delay-200">Complete your order</p>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-layout">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <h2>Delivery Details</h2>
+
+                    <form id="checkout-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="10-digit number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" id="email" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="address">Delivery Address *</label>
+                            <textarea id="address" class="form-textarea" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="city">City *</label>
+                                <input type="text" id="city" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="pincode">Pincode *</label>
+                                <input type="text" id="pincode" class="form-input" maxlength="6" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="delivery-date">Preferred Delivery Date *</label>
+                            <input type="date" id="delivery-date" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="special-instructions">Special Instructions (Optional)</label>
+                            <textarea id="special-instructions" class="form-textarea"
+                                placeholder="E.g., custom message for birthday cake, delivery time preference"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div>
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+
+                        <div id="order-items" style="margin-bottom: var(--space-lg);">
+                            <!-- Order items will be displayed here -->
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value" id="subtotal">₹0</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="summary-label">Delivery Fee</span>
+                            <span class="summary-value">₹50</span>
+                        </div>
+
+                        <div class="summary-row summary-total">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value" id="total">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success" style="margin-top: var(--space-lg);">
+                        <strong>💳 Payment:</strong> Cash on Delivery
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mia More Cakes</h4>
+                    <p>Premium bakery crafting delicious memories since 2020. Fresh, handmade, and made with love.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="products.html#birthday-cakes">Birthday Cakes</a>
+                    <a href="products.html#regular-cakes">Regular Cakes</a>
+                    <a href="products.html#pastries">Pastries</a>
+                    <a href="products.html#cookies">Cookies & Biscuits</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 hello@miamore.com</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>📍 Mumbai, India</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mia More Cakes. Educational project for portfolio purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/animations.js"></script>
+
+    <script>
+        const DELIVERY_FEE = 50;
+
+        // Check if cart is empty
+        if (Cart.items.length === 0) {
+            alert('Your cart is empty!');
+            window.location.href = 'products.html';
+        }
+
+        // Display order items
+        function displayOrderItems() {
+            const container = document.getElementById('order-items');
+            container.innerHTML = '';
+
+            Cart.items.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.style.cssText = `
+          display: flex;
+          justify-content: space-between;
+          padding: var(--space-sm) 0;
+          border-bottom: 1px solid var(--color-border-light);
+          font-size: var(--font-size-sm);
+        `;
+
+                itemDiv.innerHTML = `
+          <span>${item.name} × ${item.quantity}</span>
+          <span>${formatCurrency(item.price * item.quantity)}</span>
+        `;
+
+                container.appendChild(itemDiv);
+            });
+
+            // Update totals
+            const subtotal = Cart.getTotal();
+            const total = subtotal + DELIVERY_FEE;
+
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('total').textContent = formatCurrency(total);
+        }
+
+        // Set minimum delivery date to tomorrow
+        function setMinDeliveryDate() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDate = tomorrow.toISOString().split('T')[0];
+            document.getElementById('delivery-date').min = minDate;
+            document.getElementById('delivery-date').value = minDate;
+        }
+
+        // Handle form submission
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                pincode: document.getElementById('pincode').value,
+                deliveryDate: document.getElementById('delivery-date').value,
+                specialInstructions: document.getElementById('special-instructions').value
+            };
+
+            // Validate phone number
+            if (!isValidPhone(formData.phone)) {
+                alert('Please enter a valid 10-digit phone number');
+                return;
+            }
+
+            // Validate email if provided
+            if (formData.email && !isValidEmail(formData.email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            // Generate order ID
+            const orderId = generateOrderId();
+
+            // Create order object
+            const order = {
+                orderId: orderId,
+                customer: formData,
+                items: Cart.items,
+                subtotal: Cart.getTotal(),
+                deliveryFee: DELIVERY_FEE,
+                total: Cart.getTotal() + DELIVERY_FEE,
+                orderDate: new Date().toISOString(),
+                status: 'confirmed'
+            };
+
+            // Save order to localStorage
+            storage.set('currentOrder', order);
+
+            // Clear cart
+            Cart.clear();
+
+            // Redirect to order status page
+            window.location.href = `order-status.html?orderId=${orderId}`;
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            displayOrderItems();
+            setMinDeliveryDate();
+        });
+    </script>
+</body>
+
+</html>

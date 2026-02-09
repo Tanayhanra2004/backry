@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mia More Cakes - Premium bakery offering fresh cakes, pastries, and cookies with customization options">
+  <title>Mia More Cakes - Premium Bakery & Cakes</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <style>
+    /* Homepage Specific Styles */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-secondary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: url('images/hero/cake-pattern.png') no-repeat center;
+      background-size: contain;
+      opacity: 0.1;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero h1 {
+      font-size: var(--font-size-5xl);
+      margin-bottom: var(--space-lg);
+      line-height: 1.1;
+    }
+    
+    .hero-subtitle {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2xl);
+      max-width: 600px;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    
+    /* Birthday Cake Ad Section */
+    .birthday-ad {
+      background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+      padding: var(--space-4xl) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .birthday-ad::before {
+      content: '🎂';
+      position: absolute;
+      font-size: 15rem;
+      opacity: 0.05;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .birthday-ad-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .birthday-ad-text h2 {
+      font-size: var(--font-size-4xl);
+      margin-bottom: var(--space-lg);
+      color: var(--color-accent);
+    }
+    
+    .birthday-ad-text p {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-xl);
+      line-height: var(--line-height-relaxed);
+    }
+    
+    .birthday-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .birthday-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: white;
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .birthday-feature-icon {
+      font-size: var(--font-size-3xl);
+    }
+    
+    .birthday-feature-text h4 {
+      font-size: var(--font-size-base);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .birthday-feature-text p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-light);
+      margin: 0;
+    }
+    
+    .birthday-ad-visual {
+      position: relative;
+      height: 400px;
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-2xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-2xl);
+      color: var(--color-text-light);
+    }
+    
+    /* Featured Products */
+    .featured-section {
+      padding: var(--space-4xl) 0;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-3xl);
+    }
+    
+    .section-header h2 {
+      font-size: var(--font-size-4xl);
+      margin-bottom: var(--space-md);
+    }
+    
+    .section-header p {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: var(--font-size-4xl);
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+      }
+      
+      .birthday-ad-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .birthday-features {
+        grid-template-columns: 1fr;
+      }
+      
+      .birthday-ad-visual {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        🎂 Mia More
+      </a>
+      <div class="navbar-nav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="cart.html" class="nav-link cart-icon">
+          🛒
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="animate-fade-in-up">
+          Celebrate Every Moment<br>
+          with <span style="color: var(--color-primary);">Mia More</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up delay-200">
+          Handcrafted cakes, pastries, and cookies made fresh daily with premium ingredients. 
+          Create unforgettable memories with our customizable birthday cakes.
+        </p>
+        <div class="hero-buttons animate-fade-in-up delay-400">
+          <a href="products.html" class="btn btn-primary btn-lg">Explore Products</a>
+          <a href="products.html#birthday-cakes" class="btn btn-outline btn-lg">Order Birthday Cake</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Birthday Cake Advertisement Section -->
+  <section class="birthday-ad">
+    <div class="container">
+      <div class="birthday-ad-content">
+        <div class="birthday-ad-text animate-on-scroll animate-fade-in-left">
+          <h2>🎉 Make Birthdays Extra Special</h2>
+          <p>
+            Every birthday deserves a cake as unique as the celebration itself. 
+            Our customizable birthday cakes are crafted with love and attention to detail.
+          </p>
+          
+          <div class="birthday-features">
+            <div class="birthday-feature">
+              <div class="birthday-feature-icon">✍️</div>
+              <div class="birthday-feature-text">
+                <h4>Custom Message</h4>
+                <p>Personalized text</p>
+              </div>
+            </div>
+            
+            <div class="birthday-feature">
+              <div class="birthday-feature-icon">🎨</div>
+              <div class="birthday-feature-text">
+                <h4>Choose Flavor</h4>
+                <p>Multiple options</p>
+              </div>
+            </div>
+            
+            <div class="birthday-feature">
+              <div class="birthday-feature-icon">⚖️</div>
+              <div class="birthday-feature-text">
+                <h4>Select Weight</h4>
+                <p>0.5kg to 5kg</p>
+              </div>
+            </div>
+            
+            <div class="birthday-feature">
+              <div class="birthday-feature-icon">🚚</div>
+              <div class="birthday-feature-text">
+                <h4>Fast Delivery</h4>
+                <p>Same-day available</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="products.html#birthday-cakes" class="btn btn-accent btn-lg animate-pulse">
+            Design Your Birthday Cake
+          </a>
+        </div>
+        
+        <div class="birthday-ad-visual animate-on-scroll animate-scale-in delay-300">
+          <span>Birthday Cake Image</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll animate-fade-in-up">
+        <h2>Our Bestsellers</h2>
+        <p>Handpicked favorites loved by our customers</p>
+      </div>
+      
+      <div class="product-grid" id="featured-products">
+        <!-- Products will be loaded dynamically -->
+      </div>
+      
+      <div class="text-center mt-2xl">
+        <a href="products.html" class="btn btn-primary btn-lg">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Mia More Cakes</h4>
+          <p>Premium bakery crafting delicious memories since 2020. Fresh, handmade, and made with love.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="cart.html">Shopping Cart</a>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Categories</h4>
+          <a href="products.html#birthday-cakes">Birthday Cakes</a>
+          <a href="products.html#regular-cakes">Regular Cakes</a>
+          <a href="products.html#pastries">Pastries</a>
+          <a href="products.html#cookies">Cookies & Biscuits</a>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>📧 hello@miamore.com</p>
+          <p>📞 +91 98765 43210</p>
+          <p>📍 Mumbai, India</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mia More Cakes. Educational project for portfolio purposes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <script>
+    // Load featured products on homepage
+    document.addEventListener('DOMContentLoaded', () => {
+      const featuredContainer = document.getElementById('featured-products');
+      
+      // Get 6 featured products (2 from each category)
+      const featured = [
+        ...productData.birthdayCakes.products.slice(0, 2),
+        ...productData.regularCakes.products.slice(0, 2),
+        ...productData.pastries.products.slice(0, 2)
+      ];
+      
+      featured.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card animate-on-scroll animate-fade-in-up';
+        card.style.animationDelay = `${index * 0.1}s`;
+        
+        card.innerHTML = `
+          <div class="product-image">
+            <span>Product Image</span>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${product.customizable ? 'Customizable' : 'Ready to Order'}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-meta">
+              <span class="product-price">${formatCurrency(product.price)}</span>
+              <span class="product-weight">${product.weight}</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="addToCart('${product.id}')">
+              Add to Cart
+            </button>
+          </div>
+        `;
+        
+        featuredContainer.appendChild(card);
+      });
+    });
+    
+    // Add to cart function
+    function addToCart(productId) {
+      const product = getProductById(productId);
+      if (product) {
+        Cart.add(product, 1);
+      }
+    }
+  </script>
+</body>
+</html>

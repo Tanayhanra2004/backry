@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our complete collection of cakes, pastries, and cookies">
+    <title>Products - Mia More Cakes</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .products-header {
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-secondary) 100%);
+            padding: var(--space-3xl) 0;
+            text-align: center;
+        }
+
+        .products-header h1 {
+            margin-bottom: var(--space-md);
+        }
+
+        .products-section {
+            padding: var(--space-3xl) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                🎂 Mia More
+            </a>
+            <div class="navbar-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link active">Products</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    🛒
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="products-header">
+        <div class="container">
+            <h1 class="animate-fade-in-up">Our Products</h1>
+            <p class="animate-fade-in-up delay-200">Explore our delicious collection of handcrafted treats</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <!-- Category Tabs -->
+            <div class="category-tabs" id="category-tabs">
+                <button class="category-tab active" data-category="all">All Products</button>
+                <button class="category-tab" data-category="birthdayCakes">Birthday Cakes</button>
+                <button class="category-tab" data-category="regularCakes">Regular Cakes</button>
+                <button class="category-tab" data-category="pastries">Pastries</button>
+                <button class="category-tab" data-category="cookies">Cookies & Biscuits</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="product-grid" id="products-grid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">🍰</div>
+                <h3>No products found</h3>
+                <p>Try selecting a different category</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mia More Cakes</h4>
+                    <p>Premium bakery crafting delicious memories since 2020. Fresh, handmade, and made with love.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="products.html#birthday-cakes">Birthday Cakes</a>
+                    <a href="products.html#regular-cakes">Regular Cakes</a>
+                    <a href="products.html#pastries">Pastries</a>
+                    <a href="products.html#cookies">Cookies & Biscuits</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 hello@miamore.com</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>📍 Mumbai, India</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mia More Cakes. Educational project for portfolio purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/animations.js"></script>
+
+    <script>
+        let currentCategory = 'all';
+
+        // Load products based on category
+        function loadProducts(category = 'all') {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            grid.innerHTML = '';
+
+            let products = [];
+
+            if (category === 'all') {
+                products = getAllProducts();
+            } else {
+                products = getProductsByCategory(category).map(p => ({
+                    ...p,
+                    category: productData[category].name,
+                    categoryId: category
+                }));
+            }
+
+            if (products.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            products.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card animate-fade-in-up';
+                card.style.animationDelay = `${index * 0.05}s`;
+
+                card.innerHTML = `
+          <div class="product-image">
+            <span>Product Image</span>
+          </div>
+          <div class="product-info">
+            ${product.customizable ? '<span class="product-badge">Customizable</span>' : ''}
+            <div class="product-category">${product.category || product.categoryId}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-meta">
+              <span class="product-price">${formatCurrency(product.price)}</span>
+              <span class="product-weight">${product.weight}</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="addToCart('${product.id}')">
+              Add to Cart
+            </button>
+          </div>
+        `;
+
+                grid.appendChild(card);
+            });
+
+            // Re-observe for scroll animations
+            observeElements();
+        }
+
+        // Category tab switching
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.category-tab');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Update active state
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // Load products for selected category
+                    const category = tab.dataset.category;
+                    currentCategory = category;
+                    loadProducts(category);
+                });
+            });
+
+            // Check for hash in URL
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                const categoryMap = {
+                    'birthday-cakes': 'birthdayCakes',
+                    'regular-cakes': 'regularCakes',
+                    'pastries': 'pastries',
+                    'cookies': 'cookies'
+                };
+
+                const category = categoryMap[hash];
+                if (category) {
+                    const tab = document.querySelector(`[data-category="${category}"]`);
+                    if (tab) {
+                        tab.click();
+                    }
+                }
+            } else {
+                // Load all products by default
+                loadProducts('all');
+            }
+        });
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = getProductById(productId);
+            if (product) {
+                Cart.add(product, 1);
+            }
+        }
+    </script>
+</body>
+
+</html>
